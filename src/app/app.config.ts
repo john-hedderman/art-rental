@@ -21,6 +21,7 @@ import { ArtistDetailEffects } from './features/artists-ngrx/+state/artists-ngrx
 import { TagsNgrxEffects } from './features/admin/tags-ngrx/+state/tags-ngrx.effects';
 import { ClientsNgrxEffects } from './features/clients-ngrx/+state/clients-ngrx.effects';
 import { ContactsNgrxEffects } from './features/contacts-ngrx/+state/contacts-ngrx.effects';
+import { SiteNgrxEffects } from './features/sites-ngrx/+state/sites-ngrx.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -39,6 +40,7 @@ export const appConfig: ApplicationConfig = {
       ArtistDetailEffects,
       ClientsNgrxEffects,
       ContactsNgrxEffects,
+      SiteNgrxEffects,
       TagEffects,
       TagsNgrxEffects,
       CoreEffects

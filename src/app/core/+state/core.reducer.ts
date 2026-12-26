@@ -8,6 +8,7 @@ import { ArtistActions } from '../../features/artists-ngrx/+state/artists-ngrx.a
 import { TagsNgrxActions } from '../../features/admin/tags-ngrx/+state/tags-ngrx.actions';
 import { ClientsNgrxActions } from '../../features/clients-ngrx/+state/clients-ngrx.actions';
 import { ContactsNgrxActions } from '../../features/contacts-ngrx/+state/contacts-ngrx.actions';
+import { SitesNgrxActions } from '../../features/sites-ngrx/+state/sites-ngrx.actions';
 
 export const artRentalReducer = createReducer(
   initialState,
@@ -398,6 +399,71 @@ export const artRentalReducer = createReducer(
     }
   })),
   on(ContactsNgrxActions.deleteContactUpdateClientSuccess, (state, { client }) => ({
+    ...state,
+    data: {
+      ...state.data,
+      clients: [
+        ...state.data.clients.filter((clientItem) => clientItem.client_id !== client.client_id),
+        client
+      ]
+    },
+    opStatus: Const.SUCCESS,
+    error: null
+  })),
+
+  /*******************/
+  /*                 */
+  /*  ADD/EDIT SITE  */
+  /*                 */
+  /*******************/
+
+  on(SitesNgrxActions.updateSite, (state) => ({
+    ...state,
+    loading: true,
+    opStatus: null,
+    error: null
+  })),
+  on(SitesNgrxActions.updateSiteSuccess, (state, { site }) => ({
+    ...state,
+    data: {
+      ...state.data,
+      sites: [...state.data.sites.filter((siteItem) => siteItem.site_id !== site.site_id), site]
+    }
+  })),
+  on(SitesNgrxActions.updateSiteUpdateClientSuccess, (state, { client }) => ({
+    ...state,
+    data: {
+      ...state.data,
+      clients: [
+        ...state.data.clients.filter((clientItem) => clientItem.client_id !== client.client_id),
+        client
+      ]
+    },
+    loading: false,
+    opStatus: Const.SUCCESS,
+    error: null
+  })),
+
+  /*****************/
+  /*               */
+  /*  DELETE SITE  */
+  /*               */
+  /*****************/
+
+  on(SitesNgrxActions.deleteSite, (state) => ({
+    ...state,
+    loading: true,
+    opStatus: null,
+    error: null
+  })),
+  on(SitesNgrxActions.deleteSiteSuccess, (state, { site }) => ({
+    ...state,
+    data: {
+      ...state.data,
+      sites: state.data.sites.filter((siteItem) => siteItem.site_id !== site.site_id)
+    }
+  })),
+  on(SitesNgrxActions.deleteSiteUpdateClientSuccess, (state, { client }) => ({
     ...state,
     data: {
       ...state.data,

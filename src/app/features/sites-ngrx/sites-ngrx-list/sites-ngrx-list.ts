@@ -106,7 +106,6 @@ export class SitesNgrxList implements OnInit, OnDestroy {
       },
       {
         width: 200,
-        prop: '',
         name: 'Client',
         headerTemplate: this.clientNameHeaderTemplate,
         cellTemplate: this.clientNameTemplate

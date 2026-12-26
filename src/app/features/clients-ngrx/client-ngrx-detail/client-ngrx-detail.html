@@ -21,7 +21,7 @@
                 @if (sites.length) {
                   @for (site of sites; track $index) {
                     <p class="mb-0">
-                      <a [routerLink]="`/sites/${site.site_id}`">{{ site.name }}</a>
+                      <a [routerLink]="`/sites-ngrx/${site.site_id}`">{{ site.name }}</a>
                     </p>
                   }
                 } @else {

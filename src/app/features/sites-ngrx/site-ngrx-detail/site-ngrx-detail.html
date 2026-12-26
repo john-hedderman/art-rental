@@ -1,1 +1,80 @@
-<p>site-ngrx-detail works!</p>
+<app-page-header [headerData]="headerData.data"></app-page-header>
+<div class="container-fluid overflow-y-auto">
+  <div class="row ar-page-content overflow-y-auto pt-3">
+    <div class="col">
+      @if (site$ | async; as site) {
+        <div class="row">
+          <div class="col-md-6">
+            <h5 class="fw-bold pb-2 ar-heading">Site</h5>
+            <section>
+              <p class="mb-0 ar-site-detail__site-name">{{ site.name }}</p>
+              <p class="mb-0">{{ site.address1 }}</p>
+              @if (site.address2) {
+                <p class="mb-0">{{ site.address2 }}</p>
+              }
+              <p class="pb-4">{{ site.city }}, {{ site.state }} {{ site.zip_code }}</p>
+            </section>
+          </div>
+          <div class="col-md-6">
+            <h5 class="fw-bold pb-2 ar-heading">Client</h5>
+            <section>
+              @if (client$ | async; as client) {
+                <p class="pb-4 ar-site-detail__client-name">
+                  <a [routerLink]="`/clients-ngrx/${client.client_id}`">{{ client.name }}</a>
+                </p>
+              }
+            </section>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <h5 class="fw-bold pb-2 ar-heading">Job Number</h5>
+            <section>
+              @if (job$ | async; as job) {
+                @if (job.job_id === NO_JOB) {
+                  <p class="pb-4 ar-site-detail__job-number">TBD</p>
+                } @else {
+                  <p class="pb-4 ar-site-detail__job-number">
+                    <a href="#" [routerLink]="`/jobs-ngrx/${job.job_id}`">{{ job.job_number }}</a>
+                  </p>
+                }
+              } @else {
+                <p class="pb-4 ar-site-detail__job-number">TBD</p>
+              }
+            </section>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+<app-page-footer [footerData]="footerData"></app-page-footer>
+
+<div
+  class="modal"
+  id="confirmModal"
+  tabindex="-1"
+  aria-labelledby="confirmModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="confirmModalLabel">Are you sure?</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">Are you sure you want to delete this site from the system?</div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-danger"
+          data-bs-dismiss="modal"
+          (click)="onClickDelete()"
+        >
+          Yes, delete
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
